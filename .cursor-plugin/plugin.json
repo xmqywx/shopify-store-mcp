@@ -1,0 +1,14 @@
+{
+  "name": "shopify-store-mcp",
+  "version": "1.0.0",
+  "description": "Connect Cursor AI to Shopify stores — manage products, orders, inventory, and analytics through natural language",
+  "author": {
+    "name": "Ying",
+    "email": "ying@chatwise.ai"
+  },
+  "keywords": ["shopify", "ecommerce", "mcp", "products", "orders", "inventory"],
+  "logo": "assets/logo.svg",
+  "rules": "rules/",
+  "skills": "skills/",
+  "mcpServers": ".mcp.json"
+}

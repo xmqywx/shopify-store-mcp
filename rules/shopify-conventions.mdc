@@ -1,0 +1,16 @@
+---
+description: Shopify development conventions and best practices when working with Shopify stores
+alwaysApply: false
+globs: "**/*.{ts,js,json}"
+---
+
+When working with Shopify stores:
+- Always use the Shopify Admin API (not Storefront API) for backend operations
+- Product handles must be URL-safe kebab-case
+- Inventory levels are managed per location — always specify location_id
+- Order fulfillment requires tracking_number and tracking_company
+- Use Shopify's GraphQL Admin API for bulk operations (>250 items)
+- Product variants have their own inventory — don't confuse product-level and variant-level stock
+- Metafields use namespace.key format and require a type declaration
+- Always paginate list endpoints (max 250 per page)
+- Use webhooks for real-time updates instead of polling

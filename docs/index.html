@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>shopify-store-mcp — Manage Your Shopify Store with AI</title>
+<meta name="description" content="MCP Server that connects your Shopify store to Claude AI. 16 tools for products, orders, inventory, customers, and analytics.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0f172a;--surface:#1e293b;--border:#334155;--accent:#6366f1;--accent2:#818cf8;--green:#22c55e;--text:#e2e8f0;--muted:#94a3b8}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{color:var(--accent2);text-decoration:none}
+.container{max-width:800px;margin:0 auto;padding:0 24px}
+
+.hero{padding:80px 0 60px;text-align:center}
+.hero .badge{display:inline-block;background:rgba(99,102,241,.15);color:var(--accent2);padding:6px 16px;border-radius:20px;font-size:.8rem;font-weight:600;margin-bottom:20px}
+.hero h1{font-size:2.5rem;font-weight:800;margin-bottom:16px;line-height:1.2}
+.hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1.15rem;color:var(--muted);max-width:560px;margin:0 auto 32px}
+.install-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 24px;display:inline-flex;align-items:center;gap:12px;font-family:'SF Mono','Fira Code',monospace;font-size:1rem}
+.install-box .dollar{color:var(--muted)}
+.install-box code{color:var(--green)}
+.copy-btn{background:var(--accent);color:#fff;border:none;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:.8rem;font-weight:600}
+.copy-btn:hover{background:var(--accent2)}
+
+.demo{padding:40px 0 60px}
+.demo h2{text-align:center;font-size:1.5rem;margin-bottom:24px}
+.chat{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.chat-msg{padding:16px 20px;border-bottom:1px solid var(--border)}
+.chat-msg:last-child{border-bottom:none}
+.chat-msg .role{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.chat-msg.user .role{color:var(--accent2)}
+.chat-msg.ai .role{color:var(--green)}
+.chat-msg .text{font-size:.95rem;color:var(--text)}
+.chat-msg .text code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:4px;font-size:.85rem}
+
+.tools{padding:60px 0}
+.tools h2{text-align:center;font-size:1.5rem;margin-bottom:32px}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.tool-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px}
+.tool-card h3{font-size:1rem;font-weight:600;margin-bottom:6px;color:var(--accent2)}
+.tool-card p{font-size:.85rem;color:var(--muted)}
+.tool-count{text-align:center;margin-bottom:24px;font-size:1.1rem;color:var(--muted)}
+.tool-count strong{color:var(--green);font-size:1.3rem}
+
+.setup{padding:60px 0}
+.setup h2{text-align:center;font-size:1.5rem;margin-bottom:24px}
+.code-block{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;font-family:'SF Mono','Fira Code',monospace;font-size:.85rem;line-height:1.8;overflow-x:auto;margin-bottom:16px}
+.code-block .comment{color:#6b7280}
+.code-block .string{color:var(--green)}
+.code-block .key{color:var(--accent2)}
+
+.cta{padding:60px 0;text-align:center}
+.cta h2{font-size:1.5rem;margin-bottom:12px}
+.cta p{color:var(--muted);margin-bottom:24px}
+.cta-btn{display:inline-block;background:var(--accent);color:#fff;padding:14px 32px;border-radius:10px;font-weight:600;font-size:1rem;transition:all .2s}
+.cta-btn:hover{background:var(--accent2);transform:translateY(-2px);color:#fff}
+
+footer{text-align:center;padding:40px 0;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+
+@media(max-width:640px){.hero h1{font-size:1.8rem}.install-box{flex-direction:column;gap:8px}}
+</style>
+</head>
+<body>
+
+<div class="container">
+<section class="hero">
+  <div class="badge">OPEN SOURCE • MIT LICENSE</div>
+  <h1>Manage Your Shopify Store with <span>Claude AI</span></h1>
+  <p>16 MCP tools that connect your store to Claude Desktop, Claude Code, or Cursor. Products, orders, inventory, customers — all through natural language.</p>
+  <div class="install-box">
+    <span class="dollar">$</span>
+    <code>npm install -g shopify-store-mcp</code>
+    <button class="copy-btn" onclick="navigator.clipboard.writeText('npm install -g shopify-store-mcp');this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',1500)">Copy</button>
+  </div>
+</section>
+
+<section class="demo">
+  <h2>How It Works</h2>
+  <div class="chat">
+    <div class="chat-msg user"><div class="role">You</div><div class="text">Give me a store overview</div></div>
+    <div class="chat-msg ai"><div class="role">Claude</div><div class="text">Your store "Cool Gadgets" has <strong>142 products</strong>, <strong>1,847 orders</strong>, and <strong>923 customers</strong>. You're on the Shopify Basic plan using USD.</div></div>
+    <div class="chat-msg user"><div class="role">You</div><div class="text">Create a product called "Wireless Charger Pro" at $39.99, draft status</div></div>
+    <div class="chat-msg ai"><div class="role">Claude</div><div class="text">Product created! ID: 8234567890. View it at <code>your-store.myshopify.com/admin/products/8234567890</code></div></div>
+    <div class="chat-msg user"><div class="role">You</div><div class="text">Show me unfulfilled orders from this week</div></div>
+    <div class="chat-msg ai"><div class="role">Claude</div><div class="text">Found <strong>12 unfulfilled orders</strong> totaling <strong>$1,847.50</strong>. The largest is Order #1089 ($342.00) from Sarah K.</div></div>
+  </div>
+</section>
+
+<section class="tools">
+  <h2>Available Tools</h2>
+  <p class="tool-count"><strong>16</strong> production-ready tools</p>
+  <div class="tool-grid">
+    <div class="tool-card"><h3>Products</h3><p>List, create, update, delete, count — full CRUD with variant support</p></div>
+    <div class="tool-card"><h3>Orders</h3><p>List with filters, view details, count by status and payment state</p></div>
+    <div class="tool-card"><h3>Inventory</h3><p>Check levels, adjust quantities, view warehouse locations</p></div>
+    <div class="tool-card"><h3>Customers</h3><p>Search by name/email, list with spending data, count</p></div>
+    <div class="tool-card"><h3>Analytics</h3><p>Store overview with combined stats, shop info and plan details</p></div>
+    <div class="tool-card"><h3>Extensible</h3><p>Easy to add new tools — discounts, fulfillment, themes, and more</p></div>
+  </div>
+</section>
+
+<section class="setup">
+  <h2>Setup in 2 Minutes</h2>
+  <div class="code-block">
+<span class="comment">// Add to claude_desktop_config.json</span>
+{
+  <span class="key">"mcpServers"</span>: {
+    <span class="key">"shopify"</span>: {
+      <span class="key">"command"</span>: <span class="string">"npx"</span>,
+      <span class="key">"args"</span>: [<span class="string">"shopify-store-mcp"</span>],
+      <span class="key">"env"</span>: {
+        <span class="key">"SHOPIFY_STORE_DOMAIN"</span>: <span class="string">"your-store.myshopify.com"</span>,
+        <span class="key">"SHOPIFY_ACCESS_TOKEN"</span>: <span class="string">"shpat_xxxxx"</span>
+      }
+    }
+  }
+}
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Need a Custom MCP Server?</h2>
+  <p>I build custom MCP servers, AI chatbots, and automation workflows for businesses.</p>
+  <a href="https://www.upwork.com/freelancers/~012be85fee901e77ee" class="cta-btn">Hire Me on Upwork</a>
+</section>
+</div>
+
+<footer>
+  <div class="container">
+    Built by <a href="https://www.upwork.com/freelancers/~012be85fee901e77ee">Kris</a> • TypeScript + MCP SDK + Shopify Admin API • MIT License
+  </div>
+</footer>
+
+</body>
+</html>
