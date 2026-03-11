@@ -1,11 +1,11 @@
 {
-  "name": "shopify-store-mcp",
+  "name": "@xmqywxkris/shopify-store-mcp",
   "version": "1.0.0",
   "description": "MCP Server for AI agents to manage Shopify stores - products, orders, inventory, analytics, and SEO optimization",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "shopify-store-mcp": "dist/index.js"
+    "@xmqywxkris/shopify-store-mcp": "dist/index.js"
   },
   "scripts": {
     "build": "tsc",

@@ -1,6 +1,6 @@
 # shopify-store-mcp
 
-[![npm version](https://img.shields.io/npm/v/shopify-store-mcp.svg)](https://www.npmjs.com/package/shopify-store-mcp)
+[![npm version](https://img.shields.io/npm/v/@xmqywxkris/shopify-store-mcp.svg)](https://www.npmjs.com/package/@xmqywxkris/shopify-store-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A Model Context Protocol (MCP) server that lets AI agents (Claude, GPT, etc.) manage Shopify stores. Products, orders, inventory, customers, and analytics — all through natural language.
@@ -73,13 +73,13 @@ Required scopes:
 ### 2. Install
 
 ```bash
-npm install -g shopify-store-mcp
+npm install -g @xmqywxkris/shopify-store-mcp
 ```
 
 Or use directly with npx:
 
 ```bash
-npx shopify-store-mcp
+npx @xmqywxkris/shopify-store-mcp
 ```
 
 ### 3. Configure with Claude Desktop
@@ -91,7 +91,7 @@ Add to your `claude_desktop_config.json`:
   "mcpServers": {
     "shopify": {
       "command": "npx",
-      "args": ["-y", "shopify-store-mcp"],
+      "args": ["-y", "@xmqywxkris/shopify-store-mcp"],
       "env": {
         "SHOPIFY_STORE_DOMAIN": "your-store.myshopify.com",
         "SHOPIFY_ACCESS_TOKEN": "shpat_your_token_here"

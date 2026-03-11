@@ -2,7 +2,7 @@
   "mcpServers": {
     "shopify-store": {
       "command": "npx",
-      "args": ["-y", "shopify-store-mcp"],
+      "args": ["-y", "@xmqywxkris/shopify-store-mcp"],
       "env": {
         "SHOPIFY_STORE_DOMAIN": "",
         "SHOPIFY_ACCESS_TOKEN": ""

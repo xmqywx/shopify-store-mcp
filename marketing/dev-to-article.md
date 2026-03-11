@@ -21,7 +21,7 @@ Model Context Protocol (MCP) is an open standard that lets AI models interact wi
 ## Setup (2 minutes)
 
 ```bash
-npm install -g shopify-store-mcp
+npm install -g @xmqywxkris/shopify-store-mcp
 ```
 
 Add to Claude Desktop config:
@@ -31,7 +31,7 @@ Add to Claude Desktop config:
   "mcpServers": {
     "shopify": {
       "command": "npx",
-      "args": ["shopify-store-mcp"],
+      "args": ["@xmqywxkris/shopify-store-mcp"],
       "env": {
         "SHOPIFY_STORE_DOMAIN": "your-store.myshopify.com",
         "SHOPIFY_ACCESS_TOKEN": "shpat_xxxxx"
@@ -72,7 +72,7 @@ The code is clean, well-typed, and easy to extend. Want to add discount manageme
 
 ## Get It
 
-- npm: `npm install -g shopify-store-mcp`
+- npm: `npm install -g @xmqywxkris/shopify-store-mcp`
 - GitHub: github.com/xmqywx/shopify-store-mcp
 
 ---
